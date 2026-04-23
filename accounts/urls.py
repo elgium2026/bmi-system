@@ -9,6 +9,6 @@ urlpatterns = [
     # 👉 Homepage → Login page
     path('', views.login_view, name='home'),
 
-    # 👉 All other routes from accounts app
+    # 👉 Include all app URLs (login, signup, bmi, history, etc.)
     path('', include('accounts.urls')),
 ]
