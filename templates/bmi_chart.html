@@ -1,0 +1,48 @@
+<h2>BMI Progress Chart</h2>
+
+<canvas id="bmiChart" width="800" height="400"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    const labels = {{ dates|safe }};
+    const data = {{ bmis|safe }};
+
+    const ctx = document.getElementById('bmiChart').getContext('2d');
+
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'BMI Over Time',
+                data: data,
+                borderWidth: 3,
+                tension: 0.3,        // smooth curve
+                pointRadius: 5,      // visible dots
+                fill: false
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    display: true
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: false,
+                    suggestedMin: Math.min(...data) - 1,
+                    suggestedMax: Math.max(...data) + 1,
+                    ticks: {
+                        stepSize: 0.5
+                    }
+                }
+            }
+        }
+    });
+</script>
+
+<br>
+<a href="/history/">Back to History</a>

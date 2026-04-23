@@ -1,0 +1,35 @@
+<h2>BMI History</h2>
+
+<a href="/bmi/">➕ New BMI Entry</a>
+
+<br><br>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Date</th>
+        <th>BMI</th>
+        <th>WHO</th>
+        <th>PNP</th>
+        <th>Weight to Lose</th>
+        <th>Max Normal Weight</th>
+    </tr>
+
+    {% for record in records %}
+    <tr>
+        <td>{{ record.created_at }}</td>
+        <td>{{ record.bmi|floatformat:1 }}</td>
+        <td>{{ record.who_classification }}</td>
+        <td>{{ record.pnp_classification }}</td>
+        <td>{{ record.weight_to_lose|floatformat:1 }} kg</td>
+        <td>{{ record.max_normal_weight|floatformat:1 }} kg</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="6">No records yet.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<br><br>
+
+<a href="/chart/">📊 View BMI Chart</a>
