@@ -1,19 +1,14 @@
-from django.urls import path
-from . import views
+from django.contrib import admin
+from django.urls import path, include
+from accounts import views
 
 urlpatterns = [
-    path('', views.home, name='home'),
+    # Admin panel
+    path('admin/', admin.site.urls),
 
-    # Auth
-    path('login/', views.custom_login, name='login'),
-    path('logout/', views.custom_logout, name='logout'),
-    path('signup/', views.signup, name='signup'),
+    # 👉 Homepage → Login page
+    path('', views.login_view, name='home'),
 
-    # BMI
-    path('bmi/', views.bmi_form, name='bmi_form'),
-    path('history/', views.bmi_history, name='bmi_history'),
-    path('chart/', views.bmi_chart, name='bmi_chart'),
-
-    # Admin dashboard
-    path('dashboard/', views.dashboard, name='dashboard'),
+    # 👉 All other routes from accounts app
+    path('', include('accounts.urls')),
 ]
